@@ -1,0 +1,25 @@
+# İzmir Bütçe Gerçekleşme Defteri
+
+> İzmir Büyükşehir Belediyesi’nin 2024 ve 2025 gider bütçesi, net ödenek, gerçekleşme oranı, ekonomik gider kalemleri ve resmî belge kaynakları.
+
+Bağımsız açık veri çalışmasıdır; İzmir Büyükşehir Belediyesi’nin resmî sitesi değildir. Verilerin kaynak kurumu İzmir Büyükşehir Belediyesi’dir. Yalnız İzmir Büyükşehir Belediyesi’nin ekonomik gider sınıflandırmasının birinci düzeyini kapsar. ESHOT ve İZSU ayrı bütçelerdir. Gelir, borç stoku, ilçe kırılımı ve maliyet etkinliği bu kapsamda değildir. Tutarlar nominal TL’dir; enflasyona göre düzeltilmemiştir.
+
+## Yıllık bütçeler
+- [2024 bütçesi](https://izmirbutce.senihbayankulu.com/butce-2024): 50.310.433.611,22 TL gerçekleşen gider; kaynaklar ve CSV.
+- [2025 bütçesi](https://izmirbutce.senihbayankulu.com/butce-2025): 77.844.704.594,27 TL gerçekleşen gider; kaynaklar ve CSV.
+
+## Kalemler
+- [Personel Giderleri](https://izmirbutce.senihbayankulu.com/gider-personel-giderleri)
+- [Sosyal Güvenlik Kurumlarına Devlet Primi Giderleri](https://izmirbutce.senihbayankulu.com/gider-sosyal-guvenlik-primi)
+- [Mal ve Hizmet Alım Giderleri](https://izmirbutce.senihbayankulu.com/gider-mal-ve-hizmet-alimlari)
+- [Faiz Giderleri](https://izmirbutce.senihbayankulu.com/gider-faiz-giderleri)
+- [Cari Transferler](https://izmirbutce.senihbayankulu.com/gider-cari-transferler)
+- [Sermaye Giderleri](https://izmirbutce.senihbayankulu.com/gider-sermaye-giderleri)
+- [Sermaye Transferleri](https://izmirbutce.senihbayankulu.com/gider-sermaye-transferleri)
+- [Borç Verme](https://izmirbutce.senihbayankulu.com/gider-borc-verme)
+- [Yedek Ödenekler](https://izmirbutce.senihbayankulu.com/gider-yedek-odenekler)
+
+## Metodoloji
+- [Kaynaklar ve yöntem](https://izmirbutce.senihbayankulu.com/kaynaklar-ve-yontem): kapsam, hesaplama, resmî belge bağlantıları.
+
+Gerçekleşme oranı = gerçekleşen gider ÷ yıl sonu net ödenek × 100. İptal edilen ödenek = yıl sonu net ödenek − gerçekleşen gider. İptal edilen ödenek tek başına nakit fazlası, tasarruf veya israf anlamına gelmez.

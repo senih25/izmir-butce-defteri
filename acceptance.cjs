@@ -1,0 +1,65 @@
+'use strict';
+const { chromium } = require('playwright');
+const { readFile } = require('node:fs/promises');
+const { pathToFileURL } = require('node:url');
+const path = require('node:path');
+const os = require('node:os');
+const assert = require('node:assert/strict');
+(async()=>{
+  const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']});
+  try{
+    const context=await browser.newContext({viewport:{width:1366,height:900},acceptDownloads:true});
+    const page=await context.newPage();const errors=[],network=[];
+    page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(/^https?:/.test(r.url()))network.push(r.url())});
+    await page.goto(pathToFileURL(path.join(__dirname,'dist','index.html')).href);
+    assert.equal(await page.locator('#chart button').count(),9);
+    assert.equal(await page.locator('#rows tr').count(),9);
+    assert.equal(await page.locator('#f-actual').textContent(),'77.844.704.594,27 TL');
+    assert.equal(await page.locator('#k-rate').textContent(),'%85,26');
+    await page.locator('#mode-split').click();
+    assert.equal(await page.locator('#mode-split').getAttribute('aria-pressed'),'true');
+    assert.equal(await page.locator('.stack').count(),9);
+    await page.getByRole('button',{name:/^03 Mal ve Hizmet/}).click();
+    assert.equal(await page.locator('#detail').isVisible(),true);
+    assert.equal(await page.locator('#detail dd').first().textContent(),'26.113.107.000,00 TL');
+    assert.equal(await page.locator('#detail dd').nth(3).textContent(),'%87,97');
+    assert.match(await page.locator('#detail a[href*="MeclisToplantiTutanak"]').getAttribute('href'),/#page=16$/);
+    await page.keyboard.press('Escape');
+    assert.equal(await page.locator('#detail').isVisible(),false);
+    assert.match(await page.evaluate(()=>document.activeElement.getAttribute('aria-label')),/^03 Mal ve Hizmet/);
+    await page.locator('#search').fill('sermaye');
+    assert.equal(await page.locator('#rows tr').count(),2);
+    await page.locator('#sort').selectOption('actual');
+    assert.match(await page.locator('#rows tr').first().innerText(),/^06/);
+    const [download]=await Promise.all([page.waitForEvent('download'),page.locator('#export').click()]);
+    assert.equal(download.suggestedFilename(),'izmir-butce-defteri-2025.csv');
+    const csv=await readFile(await download.path(),'utf8');
+    assert.equal(csv.trim().split(/\r?\n/).length,3);
+    assert.match(csv,/"06","Sermaye Giderleri","31392802000.00"/);
+    assert.doesNotMatch(csv,/"03","Mal ve Hizmet/);
+    await page.locator('#search').fill('odEnEKLER');
+    assert.equal(await page.locator('#rows tr').count(),1);
+    await page.locator('#rows button').click();
+    assert.equal(await page.locator('#detail dd').nth(2).textContent(),'0,00 TL');
+    assert.match(await page.locator('#detail a[href*="MeclisToplantiTutanak"]').getAttribute('href'),/#page=17$/);
+    await page.getByRole('button',{name:'Kapat'}).click();
+    await page.locator('#search').fill('uydurma');
+    assert.equal(await page.locator('#rows tr').count(),0);
+    assert.equal(await page.locator('#export').isDisabled(),true);
+    await page.locator('#search').fill('');
+    assert.equal(await page.locator('#rows tr').count(),9);
+    for(const width of [320,375,768,1366]){
+      await page.setViewportSize({width,height:850});
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'page width '+width);
+      assert.equal(await page.locator('#mode-split').isVisible(),true);
+    }
+    await page.setViewportSize({width:390,height:844});
+    await page.locator('#mode-compare').click();
+    await page.screenshot({path:path.join(os.tmpdir(),'izmir-butce-mobile.png'),fullPage:true});
+    await page.setViewportSize({width:1366,height:950});
+    await page.screenshot({path:path.join(os.tmpdir(),'izmir-butce-desktop.png'),fullPage:true});
+    assert.deepEqual(errors,[]);
+    assert.deepEqual(network,[]);
+    console.log('PASS: local file, exact totals and 9 rows; chart modes, row dialogs, Escape and focus restoration; Turkish search, sort, filtered CSV, empty/zero states; 320/375/768/1366 layouts; no page errors and zero app network requests.');
+  }finally{await browser.close()}
+})().catch(error=>{console.error(error);process.exitCode=1});
