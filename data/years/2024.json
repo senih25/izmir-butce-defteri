@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "year": 2024,
+  "status": "verified",
+  "verified_on": "2026-12-20",
+  "currency": "TRY",
+  "unit": "kurus",
+  "expected_totals": {
+    "initial": 4510000000000,
+    "net": 5190000000000,
+    "actual": 5031043361122,
+    "unused": 158956638878
+  },
+  "rows": [
+    {
+      "code": "01",
+      "initial": 329930000000,
+      "net": 419085726428,
+      "actual": 413567651060,
+      "unused": 5518075368
+    },
+    {
+      "code": "02",
+      "initial": 31050000000,
+      "net": 38019588233,
+      "actual": 36629234779,
+      "unused": 1390353454
+    },
+    {
+      "code": "03",
+      "initial": 1137776000000,
+      "net": 1740941841244,
+      "actual": 1683221425746,
+      "unused": 57720415498
+    },
+    {
+      "code": "04",
+      "initial": 160009000000,
+      "net": 236549351769,
+      "actual": 235640254722,
+      "unused": 909097047
+    },
+    {
+      "code": "05",
+      "initial": 526280000000,
+      "net": 641009793006,
+      "actual": 637078189174,
+      "unused": 3931603832
+    },
+    {
+      "code": "06",
+      "initial": 1862305000000,
+      "net": 1709415235368,
+      "actual": 1622148106792,
+      "unused": 87267128576
+    },
+    {
+      "code": "07",
+      "initial": 48000000000,
+      "net": 27457759952,
+      "actual": 25318175347,
+      "unused": 2139584605
+    },
+    {
+      "code": "08",
+      "initial": 201650000000,
+      "net": 377520704000,
+      "actual": 377440323502,
+      "unused": 80380498
+    },
+    {
+      "code": "09",
+      "initial": 213000000000,
+      "net": 0,
+      "actual": 0,
+      "unused": 0
+    }
+  ],
+  "sources": {
+    "00": [
+      [
+        "https://www.izmir.bel.tr/YuklenenDosyalar/Dokumanlar/9_04012024_033133_2024-kitapbaski-2024_butce.pdf#page=37",
+        "2024 Bütçe Kitabı · Başlangıç ödeneği · PDF s. 37"
+      ],
+      [
+        "https://www.izmir.bel.tr/YuklenenDosyalar/Dokumanlar/43_16052025_023048_.pdf#page=65",
+        "2024 Faaliyet Raporu · Net ödenek ve gider · PDF s. 65 (basılı s. 45)"
+      ],
+      [
+        "https://www.izmir.bel.tr/tr/KararDetayi/35269",
+        "2024 Gider Kesin Hesabı · Meclis kararı, Bölüm B"
+      ]
+    ],
+    "01": [
+      [
+        "https://www.izmir.bel.tr/YuklenenDosyalar/Dokumanlar/9_04012024_033133_2024-kitapbaski-2024_butce.pdf#page=37",
+        "2024 Bütçe Kitabı · Başlangıç ödeneği · PDF s. 37"
+      ],
+      [
+        "https://www.izmir.bel.tr/YuklenenDosyalar/Dokumanlar/43_16052025_023048_.pdf#page=65",
+        "2024 Faaliyet Raporu · Net ödenek ve gider · PDF s. 65 (basılı s. 45)"
+      ],
+      [
+        "https://www.izmir.bel.tr/tr/KararDetayi/35269",
+        "2024 Gider Kesin Hesabı · Meclis kararı, Bölüm B"
+      ]
+    ],
+    "02": [
+      [
+        "https://www.izmir.bel.tr/YuklenenDosyalar/Dokumanlar/9_04012024_033133_2024-kitapbaski-2024_butce.pdf#page=37",
+        "2024 Bütçe Kitabı · Başlangıç ödeneği · PDF s. 37"
+      ],
+      [
+        "https://www.izmir.bel.tr/YuklenenDosyalar/Dokumanlar/43_16052025_023048_.pdf#page=65",
+        "2024 Faaliyet Raporu · Net ödenek ve gider · PDF s. 65 (basılı s. 45)"
+      ],
+      [
+        "https://www.izmir.bel.tr/tr/KararDetayi/35269",
+        "2024 Gider Kesin Hesabı · Meclis kararı, Bölüm B"
+      ]
+    ],
+    "03": [
+      [
+        "https://www.izmir.bel.tr/YuklenenDosyalar/Dokumanlar/9_04012024_033133_2024-kitapbaski-2024_butce.pdf#page=37",
+        "2024 Bütçe Kitabı · Başlangıç ödeneği · PDF s. 37"
+      ],
+      [
+        "https://www.izmir.bel.tr/YuklenenDosyalar/Dokumanlar/43_16052025_023048_.pdf#page=65",
+        "2024 Faaliyet Raporu · Net ödenek ve gider · PDF s. 65 (basılı s. 45)"
+      ],
+      [
+        "https://www.izmir.bel.tr/tr/KararDetayi/35269",
+        "2024 Gider Kesin Hesabı · Meclis kararı, Bölüm B"
+      ]
+    ],
+    "04": [
+      [
+        "https://www.izmir.bel.tr/YuklenenDosyalar/Dokumanlar/9_04012024_033133_2024-kitapbaski-2024_butce.pdf#page=37",
+        "2024 Bütçe Kitabı · Başlangıç ödeneği · PDF s. 37"
+      ],
+      [
+        "https://www.izmir.bel.tr/YuklenenDosyalar/Dokumanlar/43_16052025_023048_.pdf#page=65",
+        "2024 Faaliyet Raporu · Net ödenek ve gider · PDF s. 65 (basılı s. 45)"
+      ],
+      [
+        "https://www.izmir.bel.tr/tr/KararDetayi/35269",
+        "2024 Gider Kesin Hesabı · Meclis kararı, Bölüm B"
+      ]
+    ],
+    "05": [
+      [
+        "https://www.izmir.bel.tr/YuklenenDosyalar/Dokumanlar/9_04012024_033133_2024-kitapbaski-2024_butce.pdf#page=37",
+        "2024 Bütçe Kitabı · Başlangıç ödeneği · PDF s. 37"
+      ],
+      [
+        "https://www.izmir.bel.tr/YuklenenDosyalar/Dokumanlar/43_16052025_023048_.pdf#page=65",
+        "2024 Faaliyet Raporu · Net ödenek ve gider · PDF s. 65 (basılı s. 45)"
+      ],
+      [
+        "https://www.izmir.bel.tr/tr/KararDetayi/35269",
+        "2024 Gider Kesin Hesabı · Meclis kararı, Bölüm B"
+      ]
+    ],
+    "06": [
+      [
+        "https://www.izmir.bel.tr/YuklenenDosyalar/Dokumanlar/9_04012024_033133_2024-kitapbaski-2024_butce.pdf#page=37",
+        "2024 Bütçe Kitabı · Başlangıç ödeneği · PDF s. 37"
+      ],
+      [
+        "https://www.izmir.bel.tr/YuklenenDosyalar/Dokumanlar/43_16052025_023048_.pdf#page=65",
+        "2024 Faaliyet Raporu · Net ödenek ve gider · PDF s. 65 (basılı s. 45)"
+      ],
+      [
+        "https://www.izmir.bel.tr/tr/KararDetayi/35269",
+        "2024 Gider Kesin Hesabı · Meclis kararı, Bölüm B"
+      ]
+    ],
+    "07": [
+      [
+        "https://www.izmir.bel.tr/YuklenenDosyalar/Dokumanlar/9_04012024_033133_2024-kitapbaski-2024_butce.pdf#page=37",
+        "2024 Bütçe Kitabı · Başlangıç ödeneği · PDF s. 37"
+      ],
+      [
+        "https://www.izmir.bel.tr/YuklenenDosyalar/Dokumanlar/43_16052025_023048_.pdf#page=65",
+        "2024 Faaliyet Raporu · Net ödenek ve gider · PDF s. 65 (basılı s. 45)"
+      ],
+      [
+        "https://www.izmir.bel.tr/tr/KararDetayi/35269",
+        "2024 Gider Kesin Hesabı · Meclis kararı, Bölüm B"
+      ]
+    ],
+    "08": [
+      [
+        "https://www.izmir.bel.tr/YuklenenDosyalar/Dokumanlar/9_04012024_033133_2024-kitapbaski-2024_butce.pdf#page=37",
+        "2024 Bütçe Kitabı · Başlangıç ödeneği · PDF s. 37"
+      ],
+      [
+        "https://www.izmir.bel.tr/YuklenenDosyalar/Dokumanlar/43_16052025_023048_.pdf#page=65",
+        "2024 Faaliyet Raporu · Net ödenek ve gider · PDF s. 65 (basılı s. 45)"
+      ],
+      [
+        "https://www.izmir.bel.tr/tr/KararDetayi/35269",
+        "2024 Gider Kesin Hesabı · Meclis kararı, Bölüm B"
+      ]
+    ],
+    "09": [
+      [
+        "https://www.izmir.bel.tr/YuklenenDosyalar/Dokumanlar/9_04012024_033133_2024-kitapbaski-2024_butce.pdf#page=37",
+        "2024 Bütçe Kitabı · Başlangıç ödeneği · PDF s. 37"
+      ],
+      [
+        "https://www.izmir.bel.tr/YuklenenDosyalar/Dokumanlar/43_16052025_023048_.pdf#page=65",
+        "2024 Faaliyet Raporu · Net ödenek ve gider · PDF s. 65 (basılı s. 45)"
+      ],
+      [
+        "https://www.izmir.bel.tr/tr/KararDetayi/35269",
+        "2024 Gider Kesin Hesabı · Meclis kararı, Bölüm B"
+      ]
+    ]
+  }
+}

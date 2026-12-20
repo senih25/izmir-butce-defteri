@@ -1,6 +1,6 @@
 # İzmir Bütçe Gerçekleşme Defteri
 
-> İzmir Büyükşehir Belediyesi’nin 2024 ve 2025 gider bütçesi, net ödenek, gerçekleşme oranı, ekonomik gider kalemleri ve resmî belge kaynakları.
+> İzmir Büyükşehir Belediyesi’nin 2024–2025 doğrulanmış gider bütçeleri, gerçekleşme oranları, kaynak belgeleri ve yeni mali yıllara açık yaşayan arşivi.
 
 Bağımsız açık veri çalışmasıdır; İzmir Büyükşehir Belediyesi’nin resmî sitesi değildir. Verilerin kaynak kurumu İzmir Büyükşehir Belediyesi’dir. Yalnız İzmir Büyükşehir Belediyesi’nin ekonomik gider sınıflandırmasının birinci düzeyini kapsar. ESHOT ve İZSU ayrı bütçelerdir. Gelir, borç stoku, ilçe kırılımı ve maliyet etkinliği bu kapsamda değildir. Tutarlar nominal TL’dir; enflasyona göre düzeltilmemiştir.
 

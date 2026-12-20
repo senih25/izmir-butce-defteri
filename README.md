@@ -1,6 +1,6 @@
 # İzmir Bütçe Gerçekleşme Defteri
 
-**[Canlı uygulama](https://izmirbutce.senihbayankulu.com)** · 2024–2025 · Bağımsız açık veri projesi
+**[Canlı uygulama](https://izmirbutce.senihbayankulu.com)** · Yaşayan mali yıl arşivi · Bağımsız açık veri projesi
 
 İzmir Büyükşehir Belediyesi’nin başlangıç ödeneği, yıl sonu net ödeneği ve gerçekleşen giderlerini ekonomik sınıflandırmanın birinci düzeyindeki dokuz kalem üzerinden karşılaştıran, kaynak belgeleriyle doğrulanabilir bir web uygulaması. Veri kaynağı belediyenin resmî bütçe, faaliyet raporu, kesin hesap ve açık veri kataloğu belgeleridir. Bu proje belediyenin resmî uygulaması değildir.
 
@@ -41,10 +41,22 @@ Etkileşimli ana ekran: http://localhost:8000/ (uzantısız üretim yolları Clo
 
 ## Dağıtım
 
-Cloudflare Pages: Framework None; production branch `main`; build command `python3 scripts/build-seo.py && python3 scripts/test-seo.py`; build output directory `dist`. Her değişiklikte 13 gerçek HTML URL, sitemap, robots, iki CSV ve makine okunabilir kaynak rehberi yeniden üretilir.
+Cloudflare Pages: Framework None; production branch `main`; build command `python3 scripts/build-seo.py && python3 scripts/test-seo.py`; build output directory `dist`. Her değişiklikte tüm doğrulanmış yılların HTML sayfaları, CSV dosyaları, sitemap, robots ve makine okunabilir kaynak rehberi yeniden üretilir.
 
 ## Katkı ve doğrulama
 
 Yanlış veri veya kaynak bağlantısı için GitHub Issues üzerinden ekonomik kodu, yılı ve resmî belge bağlantısını belirtin. Değişiklikler kaynak belgelerle kontrol edilmelidir. Tutarlar veride kuruş cinsinden tam sayı olarak tutulur. Analitik veya takip kodu yoktur.
 
 Geliştirici: Senih Bayankulu · Yazılım lisansı: MIT.
+
+## Yaşayan arşiv: yeni mali yıl nasıl yayımlanır?
+
+v2.0'dan itibaren veri ve arayüz birbirinden ayrıdır. Mevcut dönemler `data/years/2024.json` ve `data/years/2025.json` dosyalarında tutulur. Yeni bir mali yıl için kod değişikliği gerekmez.
+
+1. Portalın mali yıl bütçeleri ve kesin hesap kataloglarını, belediye faaliyet raporunu ve kesin hesap kararını kontrol edin. Bütçe teklifi veya başlangıç ödeneği tek başına gerçekleşme verisi değildir.
+2. `data/years/YYYY.json` dosyasını mevcut şemadan oluşturun. `year`, `verified_on`, dokuz ekonomik kodun dört tutarı (tam sayı kuruş), kaynak belgelerin sayfa bağlantıları ve bağımsız resmî kontrol toplamlarını girin. `status: verified` sadece doğrulama tamamlandıktan sonra kullanılır. Tutarları gerçek belediye belgesinden doğrulamadan bir dönemi yayınlamayın.
+3. `python3 scripts/ledger.py`, `python3 scripts/build-seo.py`, `python3 scripts/test-seo.py` ve `python3 scripts/test-extensibility.py` çalıştırın. Hatalı/eksik veri derlemeyi durdurur; sentetik yıl testi geçici dizinde gerçekleştirilir.
+4. Kaynakları ve kontrol toplamlarını inceleyerek değişikliği GitHub'a aktarın. Cloudflare Pages otomatik derlemesinde doğrulama kapısı ve SEO testleri çalışır. Yeni yıl tüm seçiciler, yıl sayfası, CSV, kaynak kartları, kıyaslamalar, sitemap ve llms.txt dosyasına otomatik girer.
+5. Canlı URL'yi, dışarıdan erişimi, seçimi ve kaynakları kontrol edin; sitemap bağlantısı değişmez.
+
+Arşivdeki son doğrulanmış yıl ile gelecek dönem ayrıdır. Henüz kesin hesabı doğrulanmamış bir yılın harcaması sıfır veya tahmin olarak gösterilmez. Yeni dönem kaynak önerileri ve düzeltmeler GitHub Issues üzerinden alınır. Sonraki yayınlar editoryal belge doğrulaması gerektirir; otomatik PDF çıkarımına dayanarak denetimsiz veri yayımlanmaz.

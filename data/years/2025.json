@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "year": 2025,
+  "status": "verified",
+  "verified_on": "2026-12-20",
+  "currency": "TRY",
+  "unit": "kurus",
+  "expected_totals": {
+    "initial": 9130000000000,
+    "net": 9130000000000,
+    "actual": 7784470459427,
+    "unused": 1345529540573
+  },
+  "rows": [
+    {
+      "code": "01",
+      "initial": 568754000000,
+      "net": 584331598728,
+      "actual": 533032047780,
+      "unused": 51299550948
+    },
+    {
+      "code": "02",
+      "initial": 48009000000,
+      "net": 51119243966,
+      "actual": 45184479612,
+      "unused": 5934764354
+    },
+    {
+      "code": "03",
+      "initial": 2611310700000,
+      "net": 3127727456706,
+      "actual": 2751327317573,
+      "unused": 376400139133
+    },
+    {
+      "code": "04",
+      "initial": 372200000000,
+      "net": 608730000000,
+      "actual": 601331934736,
+      "unused": 7398065264
+    },
+    {
+      "code": "05",
+      "initial": 1076946100000,
+      "net": 1570393446300,
+      "actual": 1556829697183,
+      "unused": 13563749117
+    },
+    {
+      "code": "06",
+      "initial": 3139280200000,
+      "net": 2443512854300,
+      "actual": 1628828600473,
+      "unused": 814684253827
+    },
+    {
+      "code": "07",
+      "initial": 122500000000,
+      "net": 69802400000,
+      "actual": 43860206295,
+      "unused": 25942193705
+    },
+    {
+      "code": "08",
+      "initial": 663000000000,
+      "net": 662297500000,
+      "actual": 624076175775,
+      "unused": 38221324225
+    },
+    {
+      "code": "09",
+      "initial": 528000000000,
+      "net": 12085500000,
+      "actual": 0,
+      "unused": 12085500000
+    }
+  ],
+  "sources": {
+    "00": [
+      [
+        "https://www.izmir.bel.tr/YuklenenDosyalar/Dokumanlar/9_24122024_023623_.pdf#page=29",
+        "2025 Bütçe Kitabı · Başlangıç ödeneği · PDF s. 29"
+      ],
+      [
+        "https://www.izmir.bel.tr/YuklenenDosyalar/Dokumanlar/43_06052026_024808_.pdf#page=61",
+        "2025 Faaliyet Raporu · Net ödenek ve gider · PDF s. 61 (basılı s. 45)"
+      ],
+      [
+        "https://www.izmir.bel.tr/YuklenenDosyalar/MeclisToplantiTutanak/09062026145450.pdf#page=18",
+        "15 Mayıs 2026 Meclis Tutanağı · Gider kesin hesabı · PDF s. 18"
+      ]
+    ],
+    "01": [
+      [
+        "https://www.izmir.bel.tr/YuklenenDosyalar/Dokumanlar/9_24122024_023623_.pdf#page=29",
+        "2025 Bütçe Kitabı · Başlangıç ödeneği · PDF s. 29"
+      ],
+      [
+        "https://www.izmir.bel.tr/YuklenenDosyalar/Dokumanlar/43_06052026_024808_.pdf#page=61",
+        "2025 Faaliyet Raporu · Net ödenek ve gider · PDF s. 61 (basılı s. 45)"
+      ],
+      [
+        "https://www.izmir.bel.tr/YuklenenDosyalar/MeclisToplantiTutanak/09062026145450.pdf#page=16",
+        "15 Mayıs 2026 Meclis Tutanağı · Gider kesin hesabı · PDF s. 16"
+      ]
+    ],
+    "02": [
+      [
+        "https://www.izmir.bel.tr/YuklenenDosyalar/Dokumanlar/9_24122024_023623_.pdf#page=29",
+        "2025 Bütçe Kitabı · Başlangıç ödeneği · PDF s. 29"
+      ],
+      [
+        "https://www.izmir.bel.tr/YuklenenDosyalar/Dokumanlar/43_06052026_024808_.pdf#page=61",
+        "2025 Faaliyet Raporu · Net ödenek ve gider · PDF s. 61 (basılı s. 45)"
+      ],
+      [
+        "https://www.izmir.bel.tr/YuklenenDosyalar/MeclisToplantiTutanak/09062026145450.pdf#page=16",
+        "15 Mayıs 2026 Meclis Tutanağı · Gider kesin hesabı · PDF s. 16"
+      ]
+    ],
+    "03": [
+      [
+        "https://www.izmir.bel.tr/YuklenenDosyalar/Dokumanlar/9_24122024_023623_.pdf#page=29",
+        "2025 Bütçe Kitabı · Başlangıç ödeneği · PDF s. 29"
+      ],
+      [
+        "https://www.izmir.bel.tr/YuklenenDosyalar/Dokumanlar/43_06052026_024808_.pdf#page=61",
+        "2025 Faaliyet Raporu · Net ödenek ve gider · PDF s. 61 (basılı s. 45)"
+      ],
+      [
+        "https://www.izmir.bel.tr/YuklenenDosyalar/MeclisToplantiTutanak/09062026145450.pdf#page=16",
+        "15 Mayıs 2026 Meclis Tutanağı · Gider kesin hesabı · PDF s. 16"
+      ]
+    ],
+    "04": [
+      [
+        "https://www.izmir.bel.tr/YuklenenDosyalar/Dokumanlar/9_24122024_023623_.pdf#page=29",
+        "2025 Bütçe Kitabı · Başlangıç ödeneği · PDF s. 29"
+      ],
+      [
+        "https://www.izmir.bel.tr/YuklenenDosyalar/Dokumanlar/43_06052026_024808_.pdf#page=61",
+        "2025 Faaliyet Raporu · Net ödenek ve gider · PDF s. 61 (basılı s. 45)"
+      ],
+      [
+        "https://www.izmir.bel.tr/YuklenenDosyalar/MeclisToplantiTutanak/09062026145450.pdf#page=17",
+        "15 Mayıs 2026 Meclis Tutanağı · Gider kesin hesabı · PDF s. 17"
+      ]
+    ],
+    "05": [
+      [
+        "https://www.izmir.bel.tr/YuklenenDosyalar/Dokumanlar/9_24122024_023623_.pdf#page=29",
+        "2025 Bütçe Kitabı · Başlangıç ödeneği · PDF s. 29"
+      ],
+      [
+        "https://www.izmir.bel.tr/YuklenenDosyalar/Dokumanlar/43_06052026_024808_.pdf#page=61",
+        "2025 Faaliyet Raporu · Net ödenek ve gider · PDF s. 61 (basılı s. 45)"
+      ],
+      [
+        "https://www.izmir.bel.tr/YuklenenDosyalar/MeclisToplantiTutanak/09062026145450.pdf#page=17",
+        "15 Mayıs 2026 Meclis Tutanağı · Gider kesin hesabı · PDF s. 17"
+      ]
+    ],
+    "06": [
+      [
+        "https://www.izmir.bel.tr/YuklenenDosyalar/Dokumanlar/9_24122024_023623_.pdf#page=29",
+        "2025 Bütçe Kitabı · Başlangıç ödeneği · PDF s. 29"
+      ],
+      [
+        "https://www.izmir.bel.tr/YuklenenDosyalar/Dokumanlar/43_06052026_024808_.pdf#page=61",
+        "2025 Faaliyet Raporu · Net ödenek ve gider · PDF s. 61 (basılı s. 45)"
+      ],
+      [
+        "https://www.izmir.bel.tr/YuklenenDosyalar/MeclisToplantiTutanak/09062026145450.pdf#page=17",
+        "15 Mayıs 2026 Meclis Tutanağı · Gider kesin hesabı · PDF s. 17"
+      ]
+    ],
+    "07": [
+      [
+        "https://www.izmir.bel.tr/YuklenenDosyalar/Dokumanlar/9_24122024_023623_.pdf#page=29",
+        "2025 Bütçe Kitabı · Başlangıç ödeneği · PDF s. 29"
+      ],
+      [
+        "https://www.izmir.bel.tr/YuklenenDosyalar/Dokumanlar/43_06052026_024808_.pdf#page=61",
+        "2025 Faaliyet Raporu · Net ödenek ve gider · PDF s. 61 (basılı s. 45)"
+      ],
+      [
+        "https://www.izmir.bel.tr/YuklenenDosyalar/MeclisToplantiTutanak/09062026145450.pdf#page=17",
+        "15 Mayıs 2026 Meclis Tutanağı · Gider kesin hesabı · PDF s. 17"
+      ]
+    ],
+    "08": [
+      [
+        "https://www.izmir.bel.tr/YuklenenDosyalar/Dokumanlar/9_24122024_023623_.pdf#page=29",
+        "2025 Bütçe Kitabı · Başlangıç ödeneği · PDF s. 29"
+      ],
+      [
+        "https://www.izmir.bel.tr/YuklenenDosyalar/Dokumanlar/43_06052026_024808_.pdf#page=61",
+        "2025 Faaliyet Raporu · Net ödenek ve gider · PDF s. 61 (basılı s. 45)"
+      ],
+      [
+        "https://www.izmir.bel.tr/YuklenenDosyalar/MeclisToplantiTutanak/09062026145450.pdf#page=17",
+        "15 Mayıs 2026 Meclis Tutanağı · Gider kesin hesabı · PDF s. 17"
+      ]
+    ],
+    "09": [
+      [
+        "https://www.izmir.bel.tr/YuklenenDosyalar/Dokumanlar/9_24122024_023623_.pdf#page=29",
+        "2025 Bütçe Kitabı · Başlangıç ödeneği · PDF s. 29"
+      ],
+      [
+        "https://www.izmir.bel.tr/YuklenenDosyalar/Dokumanlar/43_06052026_024808_.pdf#page=61",
+        "2025 Faaliyet Raporu · Net ödenek ve gider · PDF s. 61 (basılı s. 45)"
+      ],
+      [
+        "https://www.izmir.bel.tr/YuklenenDosyalar/MeclisToplantiTutanak/09062026145450.pdf#page=17",
+        "15 Mayıs 2026 Meclis Tutanağı · Gider kesin hesabı · PDF s. 17"
+      ]
+    ]
+  }
+}

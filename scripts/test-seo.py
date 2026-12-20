@@ -4,6 +4,8 @@ from urllib.parse import urlparse
 from xml.etree import ElementTree as ET
 from decimal import Decimal
 import csv,json,re,subprocess
+from ledger import load_ledger
+_,records=load_ledger()
 D=Path(__file__).resolve().parents[1]/'dist'
 BASE='https://izmirbutce.senihbayankulu.com'
 class Page(HTMLParser):
@@ -27,7 +29,7 @@ def physical(path):
  name=path.lstrip('/') or 'index.html'
  return D/(name if '.' in name else name+'.html')
 urls=[n.text for n in ET.parse(D/'sitemap.xml').getroot().iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
-assert len(urls)==len(set(urls))==13
+assert len(urls)==len(set(urls))==11+len(records)
 for u in urls:
  path=urlparse(u).path
  p=physical(path); assert p.is_file(),p
@@ -37,7 +39,8 @@ for u in urls:
    file=physical(urlparse(h).path);assert file.is_file(),(p,h)
  assert 'İzmir' in p.read_text()
  if path.startswith('/butce-'):assert any(node.get('@type')=='Dataset' for s in page.schema for node in s['@graph'])
-for y,expected in [(2024,Decimal('50310433611.22')),(2025,Decimal('77844704594.27'))]:
+for y,record in records.items():
+ expected=Decimal(record['expected_totals']['actual'])/100
  with (D/f'izmir-butce-{y}.csv').open(encoding='utf-8-sig') as f:
   rows=list(csv.DictReader(f));assert len(rows)==9 and len(set(r['ekonomik_kod'] for r in rows))==9
   assert sum(Decimal(r['gerceklesen_try']) for r in rows)==expected
@@ -46,4 +49,5 @@ html=(D/'index.html').read_text(); assert len(re.findall(r'<tr>',re.search('<tbo
 js=re.search(r'<script>\s*(.*?)</script>',html,re.S)[1]
 subprocess.run(['node','--check','-'],input=js,text=True,check=True)
 assert BASE+'/sitemap.xml' in (D/'robots.txt').read_text()
-print('PASS: 13 canonical HTML URLs, metadata, structured data, internal links, 18 CSV records and reconciled totals; 9 prerendered rows; JavaScript syntax; robots sitemap.')
+assert {int(y) for y in json.loads(re.search(r'<script id="ledger-data" type="application/json">(.*?)</script>',html,re.S)[1])['years']}==set(records)
+print(f'PASS: {len(urls)} canonical URLs, metadata, schema, links, {9*len(records)} CSV records and reconciled totals; static rows; JS syntax; sitemap; dynamic year registry.')

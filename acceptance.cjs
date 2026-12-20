@@ -48,6 +48,18 @@ const assert = require('node:assert/strict');
     assert.equal(await page.locator('#export').isDisabled(),true);
     await page.locator('#search').fill('');
     assert.equal(await page.locator('#rows tr').count(),9);
+    await page.locator('#active-year').selectOption('2024');
+    assert.equal(await page.locator('#f-actual').textContent(),'50.310.433.611,22 TL');
+    assert.match(await page.locator('#report-summary').textContent(),/^2024 belediye geneli/);
+    await page.locator('#year-left').selectOption('2025');
+    assert.equal(await page.locator('#year-report').isDisabled(),true);
+    await page.locator('#year-right').selectOption('2024');
+    assert.equal(await page.locator('#year-report').isDisabled(),false);
+    assert.match(await page.locator('#year-result').textContent(),/Fark \(2024 − 2025\)/);
+    await page.locator('#proof-year').selectOption('2024');
+    await page.locator('#proof-code').selectOption('03');
+    assert.match(await page.locator('#proof-result').textContent(),/16.832.214.257,46 TL/);
+    await page.locator('#active-year').selectOption('2025');
     for(const width of [320,375,768,1366]){
       await page.setViewportSize({width,height:850});
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'page width '+width);
