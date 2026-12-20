@@ -44,7 +44,7 @@ def links(entries):return '<ul>'+''.join(f'<li><a href="{e(h)}">{e(t)}</a></li>'
 def jsonld(o):return '<script type="application/ld+json">'+json.dumps(o,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')+'</script>'
 def metadata(title,description,path,type_='website'):
     absolute=BASE+path
-    return f'<title>{e(title)}</title>\n<meta name="description" content="{e(description)}">\n<link rel="canonical" href="{absolute}">\n<link rel="alternate" hreflang="tr" href="{absolute}">\n<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">\n<meta property="og:type" content="{type_}">\n<meta property="og:locale" content="tr_TR">\n<meta property="og:site_name" content="{NAME}">\n<meta property="og:title" content="{e(title)}">\n<meta property="og:description" content="{e(description)}">\n<meta property="og:url" content="{absolute}">\n<meta name="twitter:card" content="summary">\n<meta name="twitter:title" content="{e(title)}">\n<meta name="twitter:description" content="{e(description)}">\n<meta name="theme-color" content="#132f2a">'
+    return f'<title>{e(title)}</title>\n<meta name="description" content="{e(description)}">\n<link rel="canonical" href="{absolute}">\n<link rel="alternate" hreflang="tr" href="{absolute}">\n<link rel="icon" type="image/svg+xml" href="/favicon.svg">\n<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">\n<meta property="og:type" content="{type_}">\n<meta property="og:locale" content="tr_TR">\n<meta property="og:site_name" content="{NAME}">\n<meta property="og:title" content="{e(title)}">\n<meta property="og:description" content="{e(description)}">\n<meta property="og:url" content="{absolute}">\n<meta name="twitter:card" content="summary">\n<meta name="twitter:title" content="{e(title)}">\n<meta name="twitter:description" content="{e(description)}">\n<meta name="theme-color" content="#132f2a">'
 def page_schema(path,title,description,extra=None):
     page={'@type':'WebPage','@id':BASE+path+'#page','url':BASE+path,'name':title,'description':description,'inLanguage':'tr-TR','dateModified':MODIFIED,'isPartOf':{'@id':BASE+'/#website'},'about':{'@type':'GovernmentOrganization','name':'İzmir Büyükşehir Belediyesi','url':'https://www.izmir.bel.tr/'},'spatialCoverage':{'@type':'Place','name':'İzmir, Türkiye'}}
     graph=[{'@type':'WebSite','@id':BASE+'/#website','url':BASE+'/','name':NAME,'inLanguage':'tr-TR','description':DESCRIPTION},page]
@@ -97,7 +97,7 @@ for y in years:body+=f'<h2>{y} kaynak belgeleri</h2><p>Veri kontrol tarihi: {rec
 body+=f'<h2>Açık veri katalogları</h2>{links(catalogs)}<p><a href="https://acikveri.bizizmir.com/tr/license">Kaynak portalın lisans açıklaması</a>.</p><h2>Sık sorulan sorular</h2>'+''.join(f'<h3>{e(q)}</h3><p>{e(a)}</p>' for q,a in faqs)
 save('/kaynaklar-ve-yontem',shell('/kaynaklar-ve-yontem','İzmir bütçe verileri: kaynaklar, yöntem ve sık sorulan sorular','İzmir bütçe verilerinin resmî kaynakları, kesin hesap belgeleri, veri güncelleme süreci, gerçekleşme oranı hesaplaması ve kapsam.',body))
 # Homepage: preserve all interactive behavior and pre-render the core table and sources.
-seo_head=metadata(f'İzmir Bütçe Gerçekleşme Defteri | {earliest}–{latest} ve Yeni Mali Yıllar',DESCRIPTION,'/')+'\n'+page_schema('/',NAME,DESCRIPTION)
+seo_head=metadata(f'{NAME} | {earliest}–{latest}',DESCRIPTION,'/')+'\n'+page_schema('/',NAME,DESCRIPTION)
 def block_replace(t,identifier,content):
     a=f'<!-- SEO:{identifier}:start -->';b=f'<!-- SEO:{identifier}:end -->'
     return re.sub(re.escape(a)+r'.*?'+re.escape(b),lambda m:a+'\n'+content+'\n'+b,t,flags=re.S)
@@ -132,6 +132,8 @@ for path in routes:
 indent(root)
 (DIST/'sitemap.xml').write_bytes(b'<?xml version="1.0" encoding="UTF-8"?>\n'+tostring(root,encoding='utf-8'))
 save('/robots.txt',f'User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n')
+# Stable favicon for every generated HTML route.
+save('/favicon.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48"><rect width="48" height="48" rx="10" fill="#132f2a"/><path d="M8 37h32M12 32h6V21h-6zm9 0h6V12h-6zm9 0h6V17h-6z" fill="none" stroke="#dff5a8" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg>')
 # Optional plain-text navigation for clients that choose to consume llms.txt. No ranking claim.
 llms=f'# {NAME}\n\n> {DESCRIPTION}\n\n{independent} {scope}\n\n## Yıllık bütçeler\n'+''.join(f'- [{y} bütçesi]({BASE+url_year(y)}): {amount(totals(y)[4])} gerçekleşen gider; kaynaklar ve CSV.\n' for y in years)+'\n## Kalemler\n'+''.join(f'- [{names[c]}]({BASE+url_code(c)})\n' for c in slugs)+f'\n## Metodoloji\n- [Kaynaklar ve yöntem]({BASE}/kaynaklar-ve-yontem): kapsam, hesaplama, resmî belge bağlantıları.\n\n{method}\n'
 save('/llms.txt',llms)
